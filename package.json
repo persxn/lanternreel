@@ -1,6 +1,6 @@
 {
   "name": "lanternreel",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "A Claude Code toolkit that makes a story-led film about any product: scenes are data, the hard rules are scripts.",
   "type": "module",
   "private": true,

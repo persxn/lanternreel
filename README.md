@@ -21,6 +21,7 @@ You say who has the trouble. Claude writes the story, asks for the pictures, rec
 <a href="#-how-it-works">How it works</a> ·
 <a href="#-quick-start">Quick start</a> ·
 <a href="#-skills-and-tools">Skills and tools</a> ·
+<a href="#-what-runs-on-its-own">On its own</a> ·
 <a href="#-what-stops-the-build">Checks</a> ·
 <a href="#-what-we-learned">Lessons</a> ·
 <a href="#-credits-and-licence">Credits</a>
@@ -77,7 +78,7 @@ And what is seen while they are said:
 },
 ```
 
-This is all Claude has to look at to judge a chapter (`lantern look 1`):
+This is all that has to be looked at to judge a chapter (`lantern look 1`):
 
 <img src=".github/readme/demo/look-1.jpg" alt="A contact sheet of twelve small frames from chapter one, each with its scene number and second" width="800">
 
@@ -158,6 +159,25 @@ One command does what can be done by rule. It prints plain lines and ends with 1
 | `render`, `join`, `make` | chapters, the finished film, everything in one go |
 | `verify`, `phone`, `names` | measures any video; a copy under 28 MB; invented names against a list of real ones |
 
+## <img src=".github/readme/icons/on-its-own.svg" width="26" align="top"> What runs on its own
+
+Three small hooks and one agent come with the plugin. A hook is a Node script that takes 35 to 60 ms (measured here); none of them calls a model. In a folder that is not a Lanternreel film they say nothing, and nothing said is no tokens. A film is known by `"lantern": 1` in its `film.json`, which `lantern init` writes; put the line into a film made with 0.1.0.
+
+| When | What | What it costs |
+|---|---|---|
+| A session starts in a film's folder | Two lines: how many chapters, scenes and finished cuts, and what comes next. Read from files, as numbers only | about 50 tokens |
+| Claude has edited `script.md` or `scenes.mjs` | The rules that need no browser. Only broken ones come back, five lines at most | nothing when all is well, else some 25 tokens a line |
+| Claude ends its answer with the name of a finished film that is behind its own words or rows | One line that says so, once. Claude then goes on and can put it right | nothing when the film is up to date, else one short extra turn |
+| A contact sheet was made | The agent `film-critic` (Sonnet, may only read files) looks at it in a context of its own and answers in ten lines at most | about 8,500 tokens and ten seconds a sheet, measured in five runs; some 3 US cents at list price |
+
+The seven skills and the agent are announced to Claude in every session, film or not: that is about 590 tokens.
+
+The agent does not make a film cheaper in tokens altogether. It keeps the pictures out of your conversation, and it is a second pair of eyes. We tried a smaller model first: it overlooked a loaf of bread on the baker's head three times out of three, Sonnet found it both times. Its remarks are remarks; Claude and you decide.
+
+**Whose code runs.** `scenes.mjs` is code. No hook runs it at the start or at the end. After an edit it is run only in a film that `lantern init` or `lantern build` has worked in on this computer (the list is `~/.lanternreel/films.json`); in any other film, such as one you have just cloned, only the words are checked. `lantern build` itself runs the rows, so use it only on films you trust.
+
+**Off:** `"env": { "LANTERN_HOOKS": "off" }` in Claude Code's `settings.json` for the hooks, `"permissions": { "deny": ["Agent(lanternreel:film-critic)"] }` for the agent. `/hooks` shows what is there. Edits made with a shell command are not seen by the second hook; `lantern build` checks everything anyway.
+
 ## <img src=".github/readme/icons/checks.svg" width="26" align="top"> What stops the build
 
 - **Words:** a claim without a source, a scene that does not say whether it is live, hard words beside a person, a formula said too often, a trailer with the long film's sentences.
@@ -184,10 +204,12 @@ All of them, with what watches over each: [docs/LESSONS.md](docs/LESSONS.md).
 .claude-plugin/     plugin and marketplace
 bin/lantern         the command
 skills/             seven skills, one reference for the components
+agents/             the film critic
+hooks/              what runs on its own
 lib/                one file for each tool
 engine/             the components, the movement, the shapes
 examples/ovenlist/  the invented product, its film and its pictures
-test/               rules, the whole way in a browser, a scan for private things
+test/               rules, hooks, the whole way in a browser, a scan for private things
 docs/LESSONS.md     what went wrong, and what stops it now
 ```
 

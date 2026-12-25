@@ -9,7 +9,7 @@ description: Turns script.md and scenes.mjs into a finished film with the lanter
 
 ```
 lantern build 1 --draft     rows -> page, all faults listed
-lantern look 1              twelve small pictures of the chapter
+lantern look 1              twelve small pictures of the chapter: for the agent film-critic, not for you
 lantern look 1 1.2          twelve of one scene: is the movement right?
 lantern build 1             must say "all checks passed"
 lantern make                everything, to out/<cut>/<cut>.mp4

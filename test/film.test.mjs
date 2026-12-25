@@ -9,7 +9,8 @@ import { fileURLToPath } from 'node:url';
 
 const bin = fileURLToPath(new URL('../bin/lantern', import.meta.url));
 const film = join(mkdtempSync(join(tmpdir(), 'lantern-')), 'film');
-const run = (...args) => { const r = spawnSync(process.execPath, [bin, ...args], { cwd: args[0] === 'init' ? undefined : film, encoding: 'utf8' }); return { ok: r.status === 0, text: r.stdout + r.stderr }; };
+const env = { ...process.env, LANTERN_HOME: join(film, '..', 'home') };
+const run = (...args) => { const r = spawnSync(process.execPath, [bin, ...args], { cwd: args[0] === 'init' ? undefined : film, encoding: 'utf8', env }); return { ok: r.status === 0, text: r.stdout + r.stderr }; };
 const change = (file, from, to) => { const p = join(film, file), s = readFileSync(p, 'utf8'); assert.ok(s.includes(from), `${file} has "${from}"`); writeFileSync(p, s.replace(from, to)); };
 
 test('init, capture, build', () => {
@@ -47,7 +48,7 @@ test('the build stops: text out of its box, a cue nobody says, feet above the fl
 test('an almost empty film builds, and every skill is in the repository', () => {
   const bare = join(film, '..', 'bare');
   assert.ok(run('init', bare, '--blank').ok);
-  const r = spawnSync(process.execPath, [bin, 'build'], { cwd: bare, encoding: 'utf8' });
+  const r = spawnSync(process.execPath, [bin, 'build'], { cwd: bare, encoding: 'utf8', env });
   assert.equal(r.status, 0, r.stdout + r.stderr);
   const root = fileURLToPath(new URL('..', import.meta.url));
   const tracked = spawnSync('git', ['ls-files', 'skills'], { cwd: root, encoding: 'utf8' });

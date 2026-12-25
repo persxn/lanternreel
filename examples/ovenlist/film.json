@@ -1,4 +1,5 @@
 {
+  "lantern": 1,
   "name": "Ovenlist",
   "language": "en",
   "voice": { "engine": "quiet" },

@@ -40,7 +40,7 @@ Do not wait for pictures: build the first sketch with words and recordings, and 
 - Show nothing the product does not have. What is being built gets a stamp, what is only an idea is not in the film.
 - Only invented people and numbers on the screen. `lantern names <list>` compares them with real ones.
 - Publish nothing yourself. Tell the person where the file is; they decide who sees it.
-- Look at contact sheets (`lantern look`), never at single frames in full size, and one picture for each look: a large picture costs many tokens and has made an agent hang.
+- Contact sheets go to the agent `lanternreel:film-critic`: `lantern look <chapter>`, then give it the paths of the sheet and of `script.md`. It answers in ten lines and the picture stays out of this conversation. Open a sheet yourself only to settle a doubt, one for each look, never single frames in full size: a large picture has made an agent hang.
 - When a check stops the build, change the row or the words, not the check.
 
 ## How to talk to the person

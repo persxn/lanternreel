@@ -9,7 +9,7 @@ The scripts find what can be measured. This is for the rest. Read the finals you
 
 ## 1. Look
 
-`lantern look <chapter>` for the whole, `lantern look <chapter> <scene>` for movement, twelve pictures in one file. One sheet for each look. Then listen once, or if you cannot, read the subtitles aloud against the sheet.
+Send each sheet to the agent `lanternreel:film-critic` first and put right what it finds; while you work, its answer is enough. It does not see everything and is sometimes wrong: once, before a person sees the film, look yourself. `lantern look <chapter>` for the whole, `lantern look <chapter> <scene>` for movement, twelve pictures in one file. One sheet for each look. Then listen once, or if you cannot, read the subtitles aloud against the sheet.
 
 If `review-animations` is installed, use it on the movement once, after the components are settled.
 

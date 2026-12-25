@@ -1,0 +1,22 @@
+{
+  "description": "Quiet in every folder that is not a Lanternreel film. No model is called.",
+  "hooks": {
+    "SessionStart": [
+      { "hooks": [{ "type": "command", "command": "node", "args": ["${CLAUDE_PLUGIN_ROOT}/hooks/hook.mjs", "start"], "timeout": 5 }] }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          { "type": "command", "if": "Edit(//**/script.md)", "command": "node", "args": ["${CLAUDE_PLUGIN_ROOT}/hooks/hook.mjs", "edited"], "timeout": 5 },
+          { "type": "command", "if": "Write(//**/script.md)", "command": "node", "args": ["${CLAUDE_PLUGIN_ROOT}/hooks/hook.mjs", "edited"], "timeout": 5 },
+          { "type": "command", "if": "Edit(//**/scenes.mjs)", "command": "node", "args": ["${CLAUDE_PLUGIN_ROOT}/hooks/hook.mjs", "edited"], "timeout": 5 },
+          { "type": "command", "if": "Write(//**/scenes.mjs)", "command": "node", "args": ["${CLAUDE_PLUGIN_ROOT}/hooks/hook.mjs", "edited"], "timeout": 5 }
+        ]
+      }
+    ],
+    "Stop": [
+      { "hooks": [{ "type": "command", "command": "node", "args": ["${CLAUDE_PLUGIN_ROOT}/hooks/hook.mjs", "stop"], "timeout": 5 }] }
+    ]
+  }
+}
