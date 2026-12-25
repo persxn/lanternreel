@@ -1,0 +1,32 @@
+{
+  "name": "Ovenlist",
+  "language": "en",
+  "voice": { "engine": "quiet" },
+  "music": "pad",
+  "captions": true,
+  "cuts": { "film": ["1", "2"], "short": ["1"] },
+  "words": { "TESTING": "Built, in testing", "NEXT": "Next", "invented": "Invented people" },
+  "look": {
+    "fonts": {
+      "display": { "family": "Caprasimo", "file": "caprasimo.woff2", "fallback": "serif" },
+      "text": { "family": "Figtree", "file": "figtree.woff2", "weights": "300 900" }
+    },
+    "worlds": {
+      "before": {
+        "ground": "#16224d", "ink": "#fff3dc", "quiet": "#8ea2e6", "accent": "#e5452f", "on-accent": "#fff3dc", "lamp": "#ffc83d", "paper": "#fff3dc", "on-paper": "#0e1736",
+        "sky": "#16224d", "far": "#1f2f66", "star": "#8ea2e6", "moon": "#fff3dc", "house-a": "#0f1a40", "house-b": "#131f4a", "glass": "#0a1230", "door": "#070d24", "bakery": "#24367a", "road": "#0a1230",
+        "wall": "#24367a", "floor": "#16224d", "line": "#0e1736", "light": "#33489a", "wood": "#a85a1f"
+      },
+      "after": {
+        "ground": "#ffc83d", "ink": "#16224d", "quiet": "#a85a1f", "accent": "#e5452f", "on-accent": "#fff3dc", "lamp": "#fff3dc", "paper": "#fff3dc", "on-paper": "#16224d",
+        "sky": "#ff9f7a", "far": "#ec7f63", "star": "#ff9f7a", "moon": "#fff3dc", "house-a": "#24367a", "house-b": "#2e4390", "glass": "#ffe08a", "door": "#16224d", "bakery": "#fff3dc", "road": "#16224d",
+        "wall": "#ffc83d", "floor": "#eda72c", "line": "#16224d", "light": "#ffd769", "wood": "#a85a1f"
+      },
+      "morning": {
+        "ground": "#ff9f7a", "ink": "#16224d", "quiet": "#a85a1f", "accent": "#e5452f", "on-accent": "#fff3dc", "lamp": "#fff3dc", "paper": "#fff3dc", "on-paper": "#16224d",
+        "sky": "#ff9f7a", "far": "#ec7f63", "star": "#ff9f7a", "moon": "#fff3dc", "house-a": "#24367a", "house-b": "#2e4390", "glass": "#ffe08a", "door": "#16224d", "bakery": "#fff3dc",
+        "road": "#16224d", "wall": "#ffc83d", "floor": "#eda72c", "line": "#16224d", "light": "#ffd769", "wood": "#a85a1f"
+      }
+    }
+  }
+}

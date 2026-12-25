@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Ovenlist (invented)</title>
+<style>
+@font-face { font-family: Caprasimo; src: url(caprasimo.woff2); }
+@font-face { font-family: Figtree; src: url(figtree.woff2); font-weight: 300 900; }
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; background: #fff3dc; color: #16224d; font: 500 20px/1.4 Figtree, sans-serif; }
+main { max-width: 1160px; margin: 0 auto; padding: 44px 0; }
+h1 { font: 400 58px/1 Caprasimo, serif; margin: 0; letter-spacing: -.01em; }
+header p { margin: 12px 0 0; font-size: 22px; }
+.breads { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 40px; }
+.bread { display: grid; gap: 14px; justify-items: start; padding: 26px; border: 0; border-radius: 18px; background: #fff; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.bread img { width: 150px; }
+.bread b { font: 400 34px/1 Caprasimo, serif; }
+.bread span { font-size: 19px; }
+.bread .mine { background: #16224d; color: #fff3dc; border-radius: 8px; padding: 8px 16px; font-weight: 700; }
+.bread.on { background: #ffc83d; }
+.bread.on .mine { background: #e5452f; }
+.sums { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; margin-top: 36px; }
+.sum { background: #fff; border-radius: 18px; padding: 30px 34px; }
+.sum strong { display: block; font: 400 210px/.9 Caprasimo, serif; color: #e5452f; font-variant-numeric: tabular-nums; }
+.sum b { font: 400 40px/1 Caprasimo, serif; }
+.sum p { margin: 14px 0 0; font-size: 19px; }
+</style></head><body><main></main>
+<script>
+// A working page with invented neighbours, so that the recording is a recording.
+const BREADS = [['rye', 'Rye', 'Dark, sour, keeps for days', 'loaf.svg'], ['oat', 'Oat', 'Soft, with a crust of oats', 'oat.svg'], ['none', 'Nothing', 'I am away tomorrow', null]];
+const orders = { rye: ['Mrs Adeline', 'the Okaros', 'Jun', 'Piet and Lou', 'number 14'], oat: ['Samir', 'the twins', 'old Mr Vell'] };
+const totals = { rye: 17, oat: 12 };
+let mine = null;
+const main = document.querySelector('main');
+const street = () => {
+  main.innerHTML = `<header><h1>What will you eat tomorrow?</h1><p>Tap before you sleep. Ines bakes at four.</p></header><div class="breads">${BREADS.map(([id, name, about, img]) => {
+    const n = totals[id] + (mine === id ? 1 : 0);
+    return `<button class="bread ${mine === id ? 'on' : ''}" id="${id}" aria-label="${name}">${img ? `<img src="${img}" alt="">` : '<svg width="150" height="92" viewBox="0 0 150 92"><path d="M20 78h110M46 62a32 32 0 1 0 30-46 38 38 0 0 1-30 46z" fill="#16224d" stroke="#16224d" stroke-width="6" stroke-linecap="round"/></svg>'}<b>${name}</b><span>${about}</span><span class="mine">${mine === id ? 'Yours, thank you' : 'Tap to order'}</span><span>${n ? `${n} from this street` : 'See you soon'}</span></button>`;
+  }).join('')}</div>`;
+  main.querySelectorAll('.bread').forEach((b) => { b.onclick = () => { mine = b.id; street(); }; });
+};
+const oven = () => {
+  main.innerHTML = `<header><h1>For the oven, 4:00</h1><p>30 loaves. Nobody else will come, nobody will be missing.</p></header><div class="sums">${BREADS.slice(0, 2).map(([id, name]) => `<div class="sum" id="sum-${id}"><strong>${totals[id] + (id === 'rye' ? 1 : 0)}</strong><b>${name}</b><p>${orders[id].join(', ')} and others</p></div>`).join('')}</div>`;
+};
+const show = () => (location.hash === '#oven' ? oven() : street());
+addEventListener('hashchange', show); show();
+</script></body></html>

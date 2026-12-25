@@ -1,0 +1,48 @@
+/* Shapes only. Every colour and font comes from film.json; a look.css beside it may change anything here. */
+* { box-sizing: border-box; }
+body { margin: 0; background: #000; }
+#root { position: relative; width: 1920px; height: 1080px; overflow: hidden; font-family: var(--text); }
+.scene, .world, .layer, .full { position: absolute; inset: 0; }
+.world { overflow: hidden; background: var(--ground); color: var(--ink); }
+.layer { isolation: isolate; }
+.abs { position: absolute; }
+.full { width: 100%; height: 100%; }
+.plane { inset: 0; transform-origin: 960px 540px; }
+.art svg { display: block; width: 100%; height: auto; overflow: visible; }
+.person { transform-origin: 50% 100%; }
+.person img { display: block; width: 100%; height: 100%; }
+
+.words { display: flex; flex-direction: column; gap: .12em; }
+.words.center { align-items: center; text-align: center; }
+.line { font-family: var(--display); line-height: .98; letter-spacing: -.015em; transform-origin: 0 60%; white-space: pre; }
+.center .line { transform-origin: 50% 60%; }
+.count { display: grid; justify-items: start; }
+.count b { font-family: var(--display); font-weight: 400; line-height: .9; font-variant-numeric: tabular-nums; }
+.count span { font-size: 44px; font-weight: 600; margin-top: 20px; }
+
+.card { display: grid; align-content: center; gap: 10px; padding: 28px 34px; background: var(--paper); color: var(--on-paper); border-radius: 16px; font-size: 34px; line-height: 1.25; }
+.card b { font-size: 42px; }
+
+.window { background: var(--paper); border-radius: 20px; overflow: hidden; box-shadow: 0 0 0 5px var(--on-paper); }
+.bar { height: 56px; background: var(--on-paper); }
+.name { left: 26px; top: 10px; font-family: var(--display); font-size: 28px; line-height: 36px; color: var(--paper); transform-origin: 0 0; white-space: nowrap; }
+.view { overflow: hidden; }
+.sheet { transform-origin: 0 0; }
+.scrim { background: var(--on-paper); }
+.lifted { border-radius: 14px; }
+.cover { background: var(--accent); color: var(--on-accent); }
+.cover p { position: absolute; left: 76px; top: 58%; width: 72%; margin: 0; font-size: 56px; line-height: 1.2; font-weight: 600; text-wrap: balance; }
+.hand svg { position: absolute; left: -8px; top: -5px; fill: var(--on-paper); stroke: #fff; stroke-width: 1.6; stroke-linejoin: round; }
+.hand i { position: absolute; left: -42px; top: -42px; width: 84px; height: 84px; border: 7px solid var(--accent); border-radius: 50%; }
+
+.tag { position: absolute; right: 22px; top: 11px; font-style: normal; font-size: 22px; line-height: 34px; font-weight: 600; color: var(--paper); }
+.tag.stamp { right: 250px; padding: 0 16px; border-radius: 8px; background: var(--accent); color: var(--on-accent); }
+.tag.alone { right: 60px; top: 48px; font-size: 28px; line-height: 48px; }
+.end { display: grid; justify-items: start; gap: 22px; }
+.end b { font-family: var(--display); font-weight: 400; font-size: 210px; line-height: .95; letter-spacing: -.02em; transform-origin: 0 60%; }
+.end p { margin: 0; font-size: 60px; font-weight: 600; }
+.end em { font-style: normal; font-size: 40px; font-weight: 600; }
+.end small { margin-top: 26px; font-size: 26px; }
+.mark { right: 44px; bottom: 34px; font-family: var(--display); font-size: 26px; opacity: .55; }
+.captions { left: 0; right: 0; bottom: 34px; z-index: 60; height: 66px; }
+.captions p { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); margin: 0; padding: 10px 26px; border-radius: 12px; background: rgb(12 14 24 / .84); color: #fff; font-size: 38px; line-height: 46px; font-weight: 600; white-space: nowrap; }

@@ -1,0 +1,7 @@
+node_modules/
+/examples/*/build/
+/examples/*/out/
+/examples/*/voice/
+/examples/*/recordings/
+*.log
+.DS_Store

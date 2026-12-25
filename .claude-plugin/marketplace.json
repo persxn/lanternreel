@@ -1,0 +1,13 @@
+{
+  "name": "lanternreel",
+  "description": "Lanternreel: story-led films about any product, made with Claude Code.",
+  "owner": { "name": "persxn", "url": "https://github.com/persxn" },
+  "plugins": [
+    {
+      "name": "lanternreel",
+      "source": "./",
+      "description": "Makes a story-led film about any product: story, visual direction, picture prompts, recordings, scenes as data, and checks that stop the build.",
+      "license": "MIT"
+    }
+  ]
+}

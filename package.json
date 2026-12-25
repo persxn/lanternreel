@@ -1,0 +1,24 @@
+{
+  "name": "lanternreel",
+  "version": "0.1.0",
+  "description": "A Claude Code toolkit that makes a story-led film about any product: scenes are data, the hard rules are scripts.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "bin": {
+    "lantern": "bin/lantern"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test",
+    "scan": "node test/scan.mjs"
+  },
+  "dependencies": {
+    "gsap": "3.15.1",
+    "hyperframes": "0.8.61",
+    "playwright": "1.66.1",
+    "sharp": "0.35.6"
+  }
+}

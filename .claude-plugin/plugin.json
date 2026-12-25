@@ -1,0 +1,10 @@
+{
+  "name": "lanternreel",
+  "description": "Makes a story-led film about any product: story, visual direction, picture prompts, recordings, scenes as data, and checks that stop the build.",
+  "version": "0.1.0",
+  "author": { "name": "persxn", "url": "https://github.com/persxn" },
+  "homepage": "https://github.com/persxn/lanternreel",
+  "repository": "https://github.com/persxn/lanternreel",
+  "license": "MIT",
+  "keywords": ["film", "video", "product demo", "trailer", "storytelling", "gsap", "hyperframes"]
+}

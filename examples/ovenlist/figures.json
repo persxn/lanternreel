@@ -1,0 +1,8 @@
+{
+  "ines": {
+    "think": { "src": "pictures/ines-think.svg", "size": [440, 900], "feet": [0.51, 0.995] },
+    "carry": { "src": "pictures/ines-carry.svg", "size": [440, 900], "feet": [0.51, 0.995] },
+    "read": { "src": "pictures/ines-read.svg", "size": [440, 900], "feet": [0.51, 0.995] },
+    "glad": { "src": "pictures/ines-glad.svg", "size": [440, 900], "feet": [0.51, 0.995] }
+  }
+}
