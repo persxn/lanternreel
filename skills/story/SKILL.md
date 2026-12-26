@@ -33,6 +33,8 @@ Give the person a name, a place and an hour. "Four in the morning" does more tha
 5. **The same place as in 1**, changed.
 6. The name, one line, where to go.
 
+A screen that is not built yet gets words that stay true however it turns out. Write what it does, and how, when you have seen it.
+
 Leave screens out until each one that stays answers a trouble that was seen before.
 
 ## 4. Sentences

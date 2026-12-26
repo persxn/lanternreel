@@ -5,10 +5,10 @@ import { cue, readingPace, subtitles } from '../lib/time.mjs';
 import { checkScript } from '../lib/rules.mjs';
 import { placePeople } from '../lib/rooms.mjs';
 import { judge } from '../lib/check.mjs';
-import { alike, sentences, wordTimes } from '../lib/voice.mjs';
+import { alike, heardAs, sentences, wordTimes } from '../lib/voice.mjs';
 import { findPieces, keyOut } from '../lib/cut.mjs';
 import { privateThings } from '../lib/capture.mjs';
-import { realNames } from '../lib/names.mjs';
+import { realNames, sharedParts } from '../lib/names.mjs';
 import { promptOf } from '../lib/prompts.mjs';
 
 const script = (body) => parseScript(`# F\n## 1 One\n### 1.1 A · DRAWN\n> Words here.\n- Moves: "words": they move\n${body}`);
@@ -87,6 +87,8 @@ test('the voice: sentences, what was heard, where words begin', () => {
   assert.deepEqual(sentences('One. [0.4] Two?').map((s) => [s.text, +s.before.toFixed(2)]), [['One.', 0], ['Two?', 0.76]]);
   assert.equal(alike(['twenty', 'loaves'], ['20', 'loaves']), 1);
   assert.ok(alike(['twelve', 'oat'], ['12', '.0']) < 0.8);
+  assert.equal(alike(['fifty-nine', 'percent.'], ['59%.']), 1);
+  assert.equal(heardAs('So the street has oven list.', { Ovenlist: ['oven list'] }), 'So the street has Ovenlist.');
   const words = wordTimes('She has to guess.', [['She', 0], ['has', 0.2], ['guess', 0.9]], 1.3);
   assert.deepEqual(words.map(([w]) => w), ['She', 'has', 'to', 'guess.']);
   assert.ok(words[2][1] > 0.2 && words[2][1] < 0.9);
@@ -106,6 +108,8 @@ test('nothing private, no real person', () => {
   assert.equal(privateThings('Rye, 18 from this street').length, 0);
   assert.equal(privateThings(['write to jo', 'example.org'].join('@')).length, 1);
   assert.equal(privateThings('http://localhost:3000/x').length, 1);
+  // an invented person may not carry a real one's first name either
+  assert.deepEqual(sharedParts('Zoe Birch\nInes Quarry', 'Zoë Quill\nPat Moor'), ['Zoe Birch']);
   assert.deepEqual(realNames('Orders by Zoë Quill and Sam', 'Zoe Quill\nSam\nPat Moor'), ['Zoe Quill']);
 });
 

@@ -27,3 +27,19 @@ Lanternreel was written after one real film: seventeen minutes, a trailer, and a
 | A picture maker's sign in the corner | Keep the corner empty and out of the frame, never paint over it | the prompts, `cut` leaves it out |
 | Remarks were built one by one, and the next undid the last | Collect until the person says that this was all, then one pass | the `review` skill |
 | A screen showed something that was not live yet | A state on every scene, a stamp for what is not ready | `build` |
+
+## From the second film
+
+A demo of two and a half minutes, recorded while the product was still being built.
+
+| What happened | What we do now | Who watches |
+|---|---|---|
+| An invented person had the first name of a real one | Compare every part of the invented names before the test data is handed out | `names <list> --people <invented>` |
+| A real, small place stood beside an invented bad number: whoever works there could take it for a verdict | A small place counts as a person. "Sample data" on every scene with a number, one line at the start | you |
+| The words said what a screen does before the screen was there, and it came out different | Neutral words until the recording exists, then the real ones | you |
+| The same window before and after a plain cut was reported as text on text | What lies under a later, fully open scene is not read | `build` |
+| Each sentence loaded a large voice model again | One call speaks all sentences | `voice.speakAll` |
+| "59%" was heard for "fifty-nine percent", and a name was written the way it sounds; both came back as faults | A per cent sign is a word; what the ear may write for a name stands in the settings | `voice`, `voice.heard` |
+| A strict page refused the film's own style without a word | The recording browser goes past that rule | `capture` |
+| A long page was called cut at every scroll, and the list was too long to read | With a `focus`, only the focus must stand whole from top to bottom | `capture` |
+| `init` refused a folder in which the pictures had been planned first | It adds what is missing and never writes over a film | `init` |

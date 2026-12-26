@@ -149,7 +149,7 @@ One command does what can be done by rule. It prints plain lines and ends with 1
 
 | `lantern …` | |
 |---|---|
-| `init <folder>` | a new film from the example, or `--blank` |
+| `init <folder>` | a new film from the example, or `--blank`; what is already in the folder stays |
 | `prompts` | a page with one card and one copy button for each picture |
 | `cut <sheet> --as ines:think,carry` | a green sheet into separate pictures, feet measured |
 | `capture <flow>` | plays the product and keeps stills, clicks and all words seen |

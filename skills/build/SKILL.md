@@ -40,9 +40,9 @@ All components and their fields: `references/components.md`. Read it once before
 
 1. Sketch with `{ "engine": "quiet" }`: a calm reading pace, subtitles, no sound of a voice.
 2. `{ "engine": "hyperframes", "voice": "bf_emma", "ear": true }`: a free local voice through HyperFrames. Needs `pip install kokoro-onnx soundfile faster-whisper` in the Python that `LANTERN_PYTHON` names.
-3. `{ "engine": "command", "speak": ["python3", "speak.py", "{text}", "{out}"], "ear": true }`: any other voice, or files that a person has read.
+3. `{ "engine": "command", "speak": ["python3", "speak.py", "{text}", "{out}"], "ear": true }`: any other voice, or files that a person has read. A large model: `"speakAll": ["python3", "speak.py", "{list}"]` instead of `speak`. It is called once with a JSON file, `[{ "text", "out" }]`, and writes every `out`.
 
-`lantern voice` speaks only sentences that changed. With `"ear": true` a recogniser listens and names each sentence that it heard differently; very short sentences fail most, join them with their neighbour.
+`lantern voice` speaks only sentences that changed. With `"ear": true` a recogniser listens and names each sentence that it heard differently; very short sentences fail most, join them with their neighbour. A name that is said right and written differently: `"heard": { "Ovenlist": ["oven list"] }`.
 
 **The name.** A voice says a new name differently each time. `"spellings": ["Ovenlist", "Oven list"]`, then `lantern voice takes`: numbered takes in one file, the person chooses a number. Put the take into `"name": { "text": "Ovenlist", "take": "voice/takes/2.wav" }` (used wherever the name stands alone) and the spelling into `"say": { "Ovenlist": "Oven list" }`.
 
